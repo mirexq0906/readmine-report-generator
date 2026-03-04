@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: readmine-generator-report
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  datasource:
+    url: jdbc:h2:file:./db/report-generator
+    username: sa
+readmine:
+  url: https://test.ru
+server:
+  port: 8081

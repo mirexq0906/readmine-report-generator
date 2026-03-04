@@ -1,0 +1,204 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+<div class="container">
+    <div th:if="${successMessage}"
+         class="alert alert-success alert-dismissible fade show"
+         role="alert">
+        <span th:text="${successMessage}"></span>
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Закрыть"></button>
+    </div>
+
+    <div th:if="${errorMessage}"
+         class="alert alert-danger alert-dismissible fade show"
+         role="alert">
+        <span th:text="${errorMessage}"></span>
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Закрыть"></button>
+    </div>
+
+    <h1 class="text-center mb-3">Генерация отчета</h1>
+
+    <form class="mb-3"
+          th:action="@{/pattern}"
+          method="get">
+
+        <select name="patternId"
+                class="form-select"
+                onchange="this.form.submit()">
+
+            <option value="">Выберите шаблон</option>
+
+            <option th:each="pattern : ${patterns}"
+                    th:value="${pattern.id}"
+                    th:text="${pattern.patternName}">
+            </option>
+
+        </select>
+    </form>
+
+    <form th:action="@{/create-report}"
+          th:object="${reportDto}"
+          th:attr="data-password=*{password}"
+          method="post"
+          enctype="multipart/form-data">
+        <div class="mb-3">
+            <h3 class="mb-2">Данные readmine</h3>
+
+            <div class="row">
+                <div class="col-6">
+                    <label for="login" class="form-label">Введите логин readmine</label>
+                    <input th:field="*{login}"
+                           th:classappend="${#fields.hasErrors('login')} ? 'is-invalid'"
+                           type="text"
+                           class="form-control"
+                           id="login">
+                    <div class="invalid-feedback" th:errors="*{login}"></div>
+                </div>
+
+                <div class="col-6">
+                    <label for="password" class="form-label">Введите пароль readmine</label>
+                    <input th:field="*{password}"
+                           th:classappend="${#fields.hasErrors('password')} ? 'is-invalid'"
+                           type="password"
+                           class="form-control"
+                           id="password"
+                           autocomplete="off">
+                    <div class="invalid-feedback" th:errors="*{password}"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <h3 class="mb-2">Данные работника</h3>
+
+            <div class="row">
+                <div class="col-6">
+                    <div class="mb-2">
+                        <label for="fio" class="form-label">ФИО</label>
+                        <input th:field="*{fio}"
+                               th:classappend="${#fields.hasErrors('fio')} ? 'is-invalid'"
+                               type="text"
+                               class="form-control"
+                               id="fio">
+                        <div class="invalid-feedback" th:errors="*{fio}"></div>
+                    </div>
+
+                    <div class="mb-2">
+                        <label for="contractNumber" class="form-label">Номер трудового договора</label>
+                        <input th:field="*{contractNumber}"
+                               th:classappend="${#fields.hasErrors('contractNumber')} ? 'is-invalid'"
+                               type="text"
+                               class="form-control"
+                               id="contractNumber">
+                        <div class="invalid-feedback" th:errors="*{contractNumber}"></div>
+                    </div>
+
+                    <div>
+                        <label for="contractDate" class="form-label">Дата заключения трудового договора</label>
+                        <input th:value="*{contractDateIso}"
+                               th:classappend="${#fields.hasErrors('contractDate')} ? 'is-invalid'"
+                               type="date"
+                               class="form-control"
+                               id="contractDate"
+                               name="contractDate">
+                        <div class="invalid-feedback" th:errors="*{contractDate}"></div>
+                    </div>
+                </div>
+
+                <div class="col-6">
+                    <div class="mb-2">
+                        <label for="departmentCode" class="form-label">Код департамента</label>
+                        <input th:field="*{departmentCode}"
+                               th:classappend="${#fields.hasErrors('departmentCode')} ? 'is-invalid'"
+                               type="text"
+                               class="form-control"
+                               id="departmentCode">
+                        <div class="invalid-feedback" th:errors="*{departmentCode}"></div>
+                    </div>
+
+                    <div class="mb-2">
+                        <label for="position" class="form-label">Позиция</label>
+                        <input th:field="*{position}"
+                               th:classappend="${#fields.hasErrors('position')} ? 'is-invalid'"
+                               type="text"
+                               class="form-control"
+                               id="position">
+                        <div class="invalid-feedback" th:errors="*{position}"></div>
+                    </div>
+
+                    <div>
+                        <label for="signImage" class="form-label">Изображение подписи</label>
+                        <input th:field="*{signImage}"
+                               th:classappend="${#fields.hasErrors('signImage')} ? 'is-invalid'"
+                               type="file"
+                               class="form-control"
+                               id="signImage">
+                        <div class="invalid-feedback" th:errors="*{signImage}"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <h3 class="mb-2">Данные руководителя</h3>
+
+            <div class="row">
+                <div class="col-6">
+                    <div>
+                        <label for="supervisorFio" class="form-label">ФИО руководителя</label>
+                        <input th:field="*{supervisorFio}"
+                               th:classappend="${#fields.hasErrors('supervisorFio')} ? 'is-invalid'"
+                               type="text"
+                               class="form-control"
+                               id="supervisorFio">
+                        <div class="invalid-feedback" th:errors="*{supervisorFio}"></div>
+                    </div>
+                </div>
+
+                <div class="col-6">
+                    <div>
+                        <label for="supervisorPosition" class="form-label">Позиция руководителя</label>
+                        <input th:field="*{supervisorPosition}"
+                               th:classappend="${#fields.hasErrors('supervisorPosition')} ? 'is-invalid'"
+                               type="text"
+                               class="form-control"
+                               id="supervisorPosition">
+                        <div class="invalid-feedback" th:errors="*{supervisorPosition}"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success">Скачать отчет</button>
+        <button type="submit" class="btn btn-primary" formaction="/save-pattern">Сохранить шаблон</button>
+    </form>
+</div>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+<script th:inline="javascript">
+    (function () {
+        const form = document.querySelector('form[data-password]');
+        if (form && form.dataset.password !== undefined) {
+            const passInput = form.querySelector('#password');
+            if (passInput) passInput.value = form.dataset.password;
+        }
+    })();
+</script>
+</html>
